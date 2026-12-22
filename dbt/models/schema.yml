@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: checked_data
+    description: Приведение типов и проверка правил качества.
+  - name: staging
+    description: Строки без критических нарушений.
+  - name: quarantine
+    description: Исключённые строки с причинами нарушений.
+  - name: hourly_rentals
+    description: Почасовая витрина с ключом event_date и hour_of_day.
+    columns:
+      - name: event_date
+        data_tests:
+          - not_null
+      - name: hour_of_day
+        data_tests:
+          - not_null
+      - name: functioning_day
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Yes', 'No']
+  - name: working_hours
+    description: Наблюдения за часы работы проката.
+  - name: metrics_total
+    description: Метрики по всему периоду.
+  - name: metrics_by_hour
+    description: Метрики по часам суток.
+    columns:
+      - name: hour_of_day
+        data_tests:
+          - unique
+          - not_null
+  - name: metrics_by_hour_season
+    description: Метрики по часам суток и сезонам.
+  - name: temperature_rental_pairs
+    description: Полные пары температуры и количества аренд.

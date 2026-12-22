@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Исходный CSV Seoul Bike Sharing Demand.
+    tables:
+      - name: seoul_bike
+        description: Почасовые наблюдения по велопрокату.
+        meta:
+          external_location: >-
+            read_csv('s3://raw/seoul-bike-sharing-demand/ingested_on={{ var("source_ingested_on") }}/SeoulBikeData.csv',
+            header=false, skip=1, names=['Date', 'Rented Bike Count', 'Hour',
+            'Temperature(°C)', 'Humidity(%)', 'Wind speed (m/s)', 'Visibility (10m)',
+            'Dew point temperature(°C)', 'Solar Radiation (MJ/m2)', 'Rainfall(mm)',
+            'Snowfall (cm)', 'Seasons', 'Holiday', 'Functioning Day'],
+            auto_detect=true, all_varchar=true, hive_partitioning=false)
